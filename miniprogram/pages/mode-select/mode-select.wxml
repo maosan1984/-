@@ -1,0 +1,45 @@
+<!--mode-select.wxml-->
+<view class="container page-shell with-dock">
+  <view class="topbar">
+    <view class="back-circle" bindtap="goBack">←</view>
+    <view class="topbar-title-group">
+      <view class="topbar-kicker">Battle Setup</view>
+      <view class="topbar-title">选择吵架模式</view>
+    </view>
+    <view class="topbar-spacer"></view>
+  </view>
+
+  <view class="hero-card flow-hero">
+    <view class="eyebrow">Step 2 / 打法</view>
+    <view class="hero-title">把语气和火力调到顺手的位置</view>
+    <view class="hero-subtitle">风格决定你怎么说，强度决定你说多重。先定调，再进场。</view>
+  </view>
+
+  <view class="section-block">
+    <view class="section-label">选择风格</view>
+    <view class="style-grid">
+      <view class="card style-card {{selectedStyle === item.id ? 'active' : ''}}" wx:for="{{styles}}" wx:key="id" data-id="{{item.id}}" bindtap="selectStyle">
+        <view class="card-state">{{selectedStyle === item.id ? '当前风格' : '点击切换'}}</view>
+        <view class="card-name">{{item.name}}</view>
+        <view class="card-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-block">
+    <view class="section-label">选择强度</view>
+    <view class="level-grid">
+      <view class="card level-card {{selectedLevel === item.id ? 'active' : ''}}" wx:for="{{levels}}" wx:key="id" data-id="{{item.id}}" bindtap="selectLevel">
+        <view class="card-state">{{selectedLevel === item.id ? '当前强度' : '点击切换'}}</view>
+        <view class="card-name">{{item.name}}</view>
+        <view class="card-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="cta-dock">
+    <view class="cta-dock-inner">
+      <button class="primary-button start-btn" bindtap="startBattle">带着这个设定进场</button>
+    </view>
+  </view>
+</view>

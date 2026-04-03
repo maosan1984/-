@@ -1,0 +1,118 @@
+<!-- chat.wxml -->
+<view class="container page-shell battle-shell">
+  <view class="panel battle-hud">
+    <view class="hud-main">
+      <view class="hud-avatar">{{roleInfo.icon}}</view>
+      <view class="hud-copy">
+        <view class="eyebrow">Battle Room</view>
+        <view class="hud-title">{{roleInfo.name}}</view>
+        <view class="hud-subtitle">别着急，稳住节奏，把最关键的话打出去。</view>
+      </view>
+      <view class="end-btn" bindtap="endBattle">结束</view>
+    </view>
+    <view class="hud-tags">
+      <text class="hud-tag accent">{{styleName}}</text>
+      <text class="hud-tag">{{levelName}}</text>
+      <text class="hud-tag subtle">回合 {{battleCount}}</text>
+    </view>
+  </view>
+
+  <scroll-view class="chat-scroll" scroll-y scroll-into-view="{{scrollToView}}">
+    <view class="panel opening-card" wx:if="{{showOpeningTip}}">
+      <view class="tip-header">
+        <text class="tip-kicker">开场辅助</text>
+        <text class="tip-title">不会起头？先借一句把气势打出来。</text>
+      </view>
+      <view class="opening-lines">
+        <view class="line-item" wx:for="{{openingLines}}" wx:key="*this">
+          <text class="line-text">{{item}}</text>
+          <view class="use-btn" data-text="{{item}}" bindtap="useOpeningLine">使用</view>
+        </view>
+      </view>
+      <view class="refresh-btn" bindtap="refreshOpeningLines">
+        <text>换一批开场白</text>
+      </view>
+    </view>
+
+    <view class="message-list">
+      <view class="message-item {{item.type}}" wx:for="{{messages}}" wx:key="index" id="msg-{{index}}">
+        <view class="avatar-stack">
+          <view class="avatar">{{item.type === 'user' ? '我' : roleInfo.icon}}</view>
+          <view class="speaker-name">{{item.type === 'user' ? '你' : roleInfo.name}}</view>
+        </view>
+        <view class="content">
+          <view class="bubble">{{item.content}}</view>
+          <view class="damage" wx:if="{{item.damage}}">
+            <text class="damage-icon">⚡</text>
+            <text class="damage-text">攻击力 {{item.damage}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view id="scroll-bottom"></view>
+  </scroll-view>
+
+  <view class="battle-toolbar">
+    <view class="action-strip">
+      <view class="action-chip" bindtap="generateReply">
+        <text>再怼一句</text>
+      </view>
+      <view class="action-chip" bindtap="increaseIntensity">
+        <text>加大火力</text>
+      </view>
+      <view class="action-chip" bindtap="changeStyle">
+        <text>换个说法</text>
+      </view>
+    </view>
+
+    <view class="voice-status" wx:if="{{isConnectingVoice || isRecording || isTranscribing}}">
+      <block wx:if="{{isConnectingVoice}}">
+        <text>正在连接语音识别...</text>
+      </block>
+      <block wx:elif="{{isRecording}}">
+        <text>正在听你说 · {{recordTime}}s</text>
+      </block>
+      <block wx:else>
+        <text>正在整理刚才的话...</text>
+      </block>
+    </view>
+
+    <view class="composer {{isVoiceMode ? 'voice-mode' : ''}}">
+      <view class="input-hint" bindtap="showOpeningTip">灵感</view>
+
+      <block wx:if="{{isVoiceMode}}">
+        <view
+          class="hold-to-talk-btn {{isRecording ? 'recording' : ''}} {{isConnectingVoice || isTranscribing ? 'disabled' : ''}}"
+          bindtouchstart="handleVoiceTouchStart"
+          bindtouchend="handleVoiceTouchEnd"
+          bindtouchcancel="handleVoiceTouchCancel"
+        >
+          <view class="hold-to-talk-icon">🔊</view>
+          <text class="hold-to-talk-text">
+            {{isConnectingVoice ? '连接中' : (isRecording ? '松开发送' : (isTranscribing ? '整理中' : '按住说话'))}}
+          </text>
+        </view>
+      </block>
+
+      <block wx:else>
+        <input
+          class="message-input"
+          placeholder="把你真正想说的那句话打出来..."
+          placeholder-class="placeholder"
+          value="{{inputValue}}"
+          bindinput="onInput"
+          bindconfirm="sendMessage"
+        />
+      </block>
+
+      <view class="voice-toggle-btn {{isVoiceMode ? 'active' : ''}}" bindtap="toggleVoiceMode">
+        <text class="voice-toggle-icon">{{isVoiceMode ? '⌨' : '🔊'}}</text>
+      </view>
+
+      <view wx:if="{{!isVoiceMode}}" class="send-btn {{inputValue ? 'active' : ''}}" bindtap="sendMessage">
+        <text class="send-icon">发送</text>
+      </view>
+    </view>
+  </view>
+</view>

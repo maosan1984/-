@@ -1,0 +1,10 @@
+{
+  "name": "speechToText",
+  "version": "1.0.0",
+  "description": "Tencent Cloud speech to text function",
+  "main": "index.js",
+  "dependencies": {
+    "tencentcloud-sdk-nodejs-asr": "^4.1.191",
+    "wx-server-sdk": "~3.0.0"
+  }
+}

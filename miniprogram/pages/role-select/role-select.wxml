@@ -1,0 +1,82 @@
+<!-- role-select.wxml -->
+<view class="container page-shell with-dock compact-shell">
+  <view class="topbar">
+    <view class="back-circle" bindtap="goBack">←</view>
+    <view class="topbar-title-group">
+      <view class="topbar-kicker">Object Picker</view>
+      <view class="topbar-title">选择吵架对象</view>
+    </view>
+    <view class="topbar-spacer"></view>
+  </view>
+
+  <view class="section-block">
+    <view class="section-label">职场篇</view>
+    <view class="role-grid">
+      <view
+        class="role-card {{selectedRole === item.id ? 'active' : ''}}"
+        wx:for="{{workRoles}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="selectRole"
+      >
+        <view class="role-card-top">
+          <view class="role-icon">{{item.icon}}</view>
+          <view class="role-state">{{selectedRole === item.id ? '已锁定' : '选择'}}</view>
+        </view>
+        <view class="role-name">{{item.name}}</view>
+        <view class="role-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-block">
+    <view class="section-label">情感篇</view>
+    <view class="role-grid compact-grid">
+      <view
+        class="role-card {{selectedRole === item.id ? 'active' : ''}}"
+        wx:for="{{loveRoles}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="selectRole"
+      >
+        <view class="role-card-top">
+          <view class="role-icon">{{item.icon}}</view>
+          <view class="role-state">{{selectedRole === item.id ? '已锁定' : '选择'}}</view>
+        </view>
+        <view class="role-name">{{item.name}}</view>
+        <view class="role-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-block">
+    <view class="section-label">客户篇</view>
+    <view class="role-grid compact-grid">
+      <view
+        class="role-card {{selectedRole === item.id ? 'active' : ''}}"
+        wx:for="{{customerRoles}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="selectRole"
+      >
+        <view class="role-card-top">
+          <view class="role-icon">{{item.icon}}</view>
+          <view class="role-state">{{selectedRole === item.id ? '已锁定' : '选择'}}</view>
+        </view>
+        <view class="role-name">{{item.name}}</view>
+        <view class="role-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="cta-dock">
+    <view class="cta-dock-inner">
+      <button
+        class="primary-button next-btn {{selectedRole ? 'ready' : 'disabled'}}"
+        bindtap="goToModeSelect"
+      >
+        锁定这个对象
+      </button>
+    </view>
+  </view>
+</view>

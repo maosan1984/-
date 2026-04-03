@@ -1,0 +1,9 @@
+{
+  "name": "createRealtimeAsrSession",
+  "version": "1.0.0",
+  "description": "Create a signed Tencent Cloud realtime ASR websocket session",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.0"
+  }
+}

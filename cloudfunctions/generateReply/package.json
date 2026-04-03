@@ -1,0 +1,14 @@
+{
+  "name": "generateReply",
+  "version": "1.0.0",
+  "description": "AI吵架回复生成",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  }
+}

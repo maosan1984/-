@@ -1,0 +1,110 @@
+<view class="container page-shell with-dock record-page">
+  <view class="hero-card summary-board">
+    <view class="summary-kicker-row">
+      <view class="eyebrow">Battle Report</view>
+      <view class="summary-chip">{{levelName}}</view>
+    </view>
+
+    <view class="hero-title">你的战绩面板焕新了</view>
+    <view class="hero-subtitle">{{heroSubtitle}}</view>
+
+    <view class="summary-grid">
+      <view class="summary-stat">
+        <view class="summary-label">总场次</view>
+        <view class="summary-value">{{stats.total}}</view>
+      </view>
+      <view class="summary-stat accent">
+        <view class="summary-label">胜率</view>
+        <view class="summary-value">{{winRate}}%</view>
+      </view>
+      <view class="summary-stat">
+        <view class="summary-label">胜利</view>
+        <view class="summary-value">{{stats.wins}}</view>
+      </view>
+      <view class="summary-stat">
+        <view class="summary-label">最高攻击</view>
+        <view class="summary-value">{{stats.maxDamage}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel rank-spotlight">
+    <view class="rank-main">
+      <view class="rank-kicker">当前段位</view>
+      <view class="rank-title-row">
+        <view class="rank-icon">{{levelIcon}}</view>
+        <view class="rank-copy">
+          <view class="rank-name">{{levelName}}</view>
+          <view class="rank-desc">{{levelDesc}}</view>
+        </view>
+      </view>
+
+      <view class="rank-pills">
+        <view class="pill">已点亮 {{unlockedBadgeCount}} / {{badges.length}} 徽章</view>
+        <view class="pill" wx:if="{{analytics.favoriteRole !== '暂无偏好'}}">偏爱 {{analytics.favoriteRole}}</view>
+        <view class="pill" wx:if="{{analytics.favoriteStyle !== '暂无偏好'}}">风格 {{analytics.favoriteStyle}}</view>
+      </view>
+    </view>
+
+    <view class="quote-card">
+      <view class="quote-label">封神台词</view>
+      <view class="quote-text">{{highlight.bestLine}}</view>
+      <view class="quote-meta">{{highlight.roleName}} · {{highlight.styleName}}</view>
+    </view>
+  </view>
+
+  <view class="section-row">
+    <view class="section-label">成就徽章</view>
+    <view class="section-note">{{unlockedBadgeCount}} / {{badges.length}} 已点亮</view>
+  </view>
+  <view class="panel badge-wall">
+    <view class="badge-grid">
+      <view class="badge-card {{item.unlocked ? 'unlocked' : 'locked'}}" wx:for="{{badges}}" wx:key="id">
+        <view class="badge-icon-wrap">
+          <view class="badge-icon">{{item.icon}}</view>
+        </view>
+        <view class="badge-name">{{item.name}}</view>
+        <view class="badge-state {{item.unlocked ? 'on' : 'off'}}">
+          {{item.unlocked ? '已点亮' : '待解锁'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-row">
+    <view class="section-label">历史战绩</view>
+    <view class="section-note">{{recentBattles.length}} 条记录</view>
+  </view>
+
+  <view wx:if="{{recentBattles.length === 0}}" class="panel empty-history-card">
+    <view class="empty-history-title">还没有历史战绩</view>
+    <view class="empty-history-desc">先去打一场，把第一条高能记录挂上来。</view>
+  </view>
+
+  <view wx:for="{{recentBattles}}" wx:key="id" class="panel history-card">
+    <view class="history-card-head">
+      <view class="history-card-copy">
+        <view class="history-role">{{item.roleName || '匿名角色'}}</view>
+        <view class="history-time">{{item.displayTime || '刚刚更新'}}</view>
+      </view>
+      <view class="history-score">{{item.avgDamage}} 分</view>
+    </view>
+
+    <view class="history-tags">
+      <view class="history-tag">{{item.styleName || '默认风格'}}</view>
+      <view class="history-tag">{{item.levelName || '标准强度'}}</view>
+      <view class="history-tag">{{item.battleCount}} 回合</view>
+    </view>
+
+    <view class="history-line-mark">“</view>
+    <view class="history-line">{{item.bestLine || '这场还没留下金句。'}}</view>
+  </view>
+
+  <view class="cta-dock share-bar">
+    <view class="cta-dock-inner share-bar-inner">
+      <button class="primary-button share-btn" open-type="share" bindtap="shareResult">
+        分享战绩
+      </button>
+    </view>
+  </view>
+</view>

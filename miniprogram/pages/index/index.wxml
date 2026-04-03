@@ -1,0 +1,83 @@
+<!--index.wxml-->
+<view class="container page-shell index-shell">
+  <view class="hero-card index-hero">
+    <view class="eyebrow">MIDNIGHT ARENA</view>
+    <view class="hero-title">今天，准备跟谁正面开麦？</view>
+    <view class="hero-subtitle">把想说但说不出口的话，换成更有气势的表达。</view>
+
+    <view class="hero-stats">
+      <view class="stat-pill">
+        <view class="stat-value">{{stats.today || 0}}</view>
+        <view class="stat-caption">今日开场</view>
+      </view>
+      <view class="stat-pill">
+        <view class="stat-value">{{stats.total || 0}}</view>
+        <view class="stat-caption">累计出手</view>
+      </view>
+      <view class="stat-pill">
+        <view class="stat-value">{{stats.avgDamage || 0}}</view>
+        <view class="stat-caption">平均火力</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-label">快速匹配</view>
+  <view class="category-grid">
+    <view class="category-card {{selectedCategory === 'boss' ? 'active' : ''}}" data-category="boss" bindtap="selectCategory">
+      <view class="category-top">
+        <view class="category-icon-wrap">
+          <view class="category-icon">🎁</view>
+        </view>
+        <view class="category-badge">{{selectedCategory === 'boss' ? '已锁定' : '点我选择'}}</view>
+      </view>
+      <view class="category-name">怼老板</view>
+      <view class="category-desc">画饼、压榨、PUA，一次打包。</view>
+    </view>
+
+    <view class="category-card {{selectedCategory === 'partner' ? 'active' : ''}}" data-category="partner" bindtap="selectCategory">
+      <view class="category-top">
+        <view class="category-icon-wrap">
+          <view class="category-icon">💔</view>
+        </view>
+        <view class="category-badge">{{selectedCategory === 'partner' ? '已锁定' : '点我选择'}}</view>
+      </view>
+      <view class="category-name">怼对象</view>
+      <view class="category-desc">冷暴力、双标、不回消息。</view>
+    </view>
+
+    <view class="category-card {{selectedCategory === 'colleague' ? 'active' : ''}}" data-category="colleague" bindtap="selectCategory">
+      <view class="category-top">
+        <view class="category-icon-wrap">
+          <view class="category-icon">🤝</view>
+        </view>
+        <view class="category-badge">{{selectedCategory === 'colleague' ? '已锁定' : '点我选择'}}</view>
+      </view>
+      <view class="category-name">怼同事</view>
+      <view class="category-desc">甩锅、抢功、抠门，句句有来回。</view>
+    </view>
+
+    <view class="category-card {{selectedCategory === 'customer' ? 'active' : ''}}" data-category="customer" bindtap="selectCategory">
+      <view class="category-top">
+        <view class="category-icon-wrap">
+          <view class="category-icon">💼</view>
+        </view>
+        <view class="category-badge">{{selectedCategory === 'customer' ? '已锁定' : '点我选择'}}</view>
+      </view>
+      <view class="category-name">怼客户</view>
+      <view class="category-desc">白嫖、反复修改、压价，全都能接。</view>
+    </view>
+  </view>
+
+  <view class="panel custom-panel" bindtap="goToRoleSelect">
+    <view class="custom-copy">
+      <view class="custom-label">进阶模式</view>
+      <view class="custom-title">手动挑对象，自定义打法</view>
+      <view class="custom-desc">如果你已经知道要对谁开麦，就直接去自定义路线。</view>
+    </view>
+    <view class="custom-arrow">→</view>
+  </view>
+
+  <view class="main-action">
+    <button class="primary-button start-btn" bindtap="startBattle">开始今天的第一场</button>
+  </view>
+</view>

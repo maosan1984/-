@@ -1,0 +1,66 @@
+{
+  "version": "2.0",
+  "envId": "{{env.TCB_ENV_ID}}",
+  "functionRoot": "./cloudfunctions",
+  "functions": [
+    {
+      "name": "generateReply",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "timeout": 10,
+      "envVariables": {
+        "DEEPSEEK_API_KEY": "{{env.DEEPSEEK_API_KEY}}"
+      }
+    },
+    {
+      "name": "createRealtimeAsrSession",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "timeout": 5,
+      "envVariables": {
+        "TENCENT_ASR_APP_ID": "{{env.TENCENT_ASR_APP_ID}}",
+        "TENCENT_SECRET_ID": "{{env.TENCENT_SECRET_ID}}",
+        "TENCENT_SECRET_KEY": "{{env.TENCENT_SECRET_KEY}}",
+        "TENCENT_REALTIME_ASR_ENGINE": "{{env.TENCENT_REALTIME_ASR_ENGINE}}"
+      }
+    },
+    {
+      "name": "textToSpeech",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "timeout": 10,
+      "envVariables": {
+        "TENCENT_SECRET_ID": "{{env.TENCENT_SECRET_ID}}",
+        "TENCENT_SECRET_KEY": "{{env.TENCENT_SECRET_KEY}}",
+        "TENCENT_TTS_REGION": "{{env.TENCENT_TTS_REGION}}",
+        "TENCENT_TTS_VOICE_TYPE": "{{env.TENCENT_TTS_VOICE_TYPE}}",
+        "TENCENT_TTS_CODEC": "{{env.TENCENT_TTS_CODEC}}"
+      }
+    },
+    {
+      "name": "speechToText",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "timeout": 10,
+      "envVariables": {
+        "TENCENT_SECRET_ID": "{{env.TENCENT_SECRET_ID}}",
+        "TENCENT_SECRET_KEY": "{{env.TENCENT_SECRET_KEY}}",
+        "TENCENT_ASR_ENGINE": "{{env.TENCENT_ASR_ENGINE}}",
+        "TENCENT_ASR_FORMAT": "{{env.TENCENT_ASR_FORMAT}}",
+        "TENCENT_ASR_REGION": "{{env.TENCENT_ASR_REGION}}"
+      }
+    },
+    {
+      "name": "battleProfile",
+      "handler": "index.main",
+      "runtime": "Nodejs18.15",
+      "installDependency": true,
+      "timeout": 10,
+      "envVariables": {}
+    }
+  ]
+}
